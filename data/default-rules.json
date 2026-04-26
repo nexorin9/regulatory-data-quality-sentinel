@@ -1,0 +1,236 @@
+[
+  {
+    "id": "comp-001",
+    "name": "病案首页必填字段完整性",
+    "category": "病案质控",
+    "description": "检查病案首页必填字段是否存在空值",
+    "type": "completeness",
+    "fileFormat": "xlsx",
+    "sheetName": "病案首页",
+    "requiredFields": ["患者ID", "姓名", "性别", "年龄", "入院日期", "出院日期", "诊断编码", "手术编码", "住院费用"],
+    "enabled": true,
+    "version": "1.0"
+  },
+  {
+    "id": "comp-002",
+    "name": "月度报表时间序列完整性",
+    "category": "运营指标",
+    "description": "检查月度报表是否存在月份缺失",
+    "type": "completeness",
+    "fileFormat": "csv",
+    "timeSeriesKey": "月份",
+    "periodFormat": "YYYY-MM",
+    "expectedPeriodCount": 12,
+    "requiredFields": ["月份", "科室名称", "门诊人次", "住院人次", "总收入"],
+    "enabled": true,
+    "version": "1.0"
+  },
+  {
+    "id": "comp-003",
+    "name": "科室人员花名册完整性",
+    "category": "人力资源",
+    "description": "检查科室人员信息的必填字段",
+    "type": "completeness",
+    "fileFormat": "csv",
+    "requiredFields": ["工号", "姓名", "科室", "职称", "入职日期", "执业资格"],
+    "enabled": true,
+    "version": "1.0"
+  },
+  {
+    "id": "comp-004",
+    "name": "住院死亡率合理性",
+    "category": "医疗质量",
+    "description": "住院死亡率不应超过100%",
+    "type": "completeness",
+    "fileFormat": "csv",
+    "requiredFields": ["住院死亡率", "死亡人数", "出院人数"],
+    "valueRanges": {
+      "住院死亡率": { "min": 0, "max": 100 }
+    },
+    "enabled": true,
+    "version": "1.0"
+  },
+  {
+    "id": "comp-005",
+    "name": "DRG分组数据完整性",
+    "category": "医保管理",
+    "description": "DRG分组数据必填字段检查",
+    "type": "completeness",
+    "fileFormat": "xlsx",
+    "sheetName": "DRG数据",
+    "requiredFields": ["病案号", "入院日期", "出院日期", "主要诊断", "主要手术", "DRG编码", "总费用"],
+    "crossFileFields": ["病案号"],
+    "enabled": true,
+    "version": "1.0"
+  },
+  {
+    "id": "comp-006",
+    "name": "药品库存月报表完整性",
+    "category": "药品管理",
+    "description": "药品出入库月报表必填字段",
+    "type": "completeness",
+    "fileFormat": "xlsx",
+    "sheetName": "药品月报",
+    "requiredFields": ["药品编码", "药品名称", "规格", "单位", "期初库存", "本期入库", "本期消耗", "期末库存"],
+    "enabled": true,
+    "version": "1.0"
+  },
+  {
+    "id": "logic-001",
+    "name": "住院死亡率逻辑校验",
+    "category": "医疗质量",
+    "description": "住院死亡率 = 死亡人数 / 出院人数，应在合理范围内",
+    "type": "logic",
+    "fileFormat": "csv",
+    "operator": "<=",
+    "leftOperand": "住院死亡率",
+    "rightOperand": 100,
+    "errorMessage": "住院死亡率超过100%，数据存在逻辑错误",
+    "thresholds": {
+      "warning": 5,
+      "critical": 20
+    },
+    "enabled": true,
+    "version": "1.0"
+  },
+  {
+    "id": "logic-002",
+    "name": "门诊次均费用合理性",
+    "category": "医疗质量",
+    "description": "门诊次均费用不应超过合理上限（假设次均费用上限2000元）",
+    "type": "logic",
+    "fileFormat": "csv",
+    "operator": "<=",
+    "leftOperand": "门诊次均费用",
+    "rightOperand": 2000,
+    "errorMessage": "门诊次均费用超过上限2000元，请核实",
+    "thresholds": {
+      "warning": 1500,
+      "critical": 2000
+    },
+    "enabled": true,
+    "version": "1.0"
+  },
+  {
+    "id": "logic-003",
+    "name": "药占比合理性",
+    "category": "药品管理",
+    "description": "药占比不应超过60%",
+    "type": "logic",
+    "fileFormat": "csv",
+    "operator": "<=",
+    "leftOperand": "药占比",
+    "rightOperand": 60,
+    "errorMessage": "药占比超过60%，请核实药品使用情况",
+    "thresholds": {
+      "warning": 45,
+      "critical": 60
+    },
+    "enabled": true,
+    "version": "1.0"
+  },
+  {
+    "id": "logic-004",
+    "name": "病床使用率合理性",
+    "category": "运营指标",
+    "description": "病床使用率应在0-100%之间",
+    "type": "logic",
+    "fileFormat": "csv",
+    "operator": "<=",
+    "leftOperand": "病床使用率",
+    "rightOperand": 100,
+    "errorMessage": "病床使用率超过100%，数据异常",
+    "thresholds": {
+      "warning": 93,
+      "critical": 100
+    },
+    "enabled": true,
+    "version": "1.0"
+  },
+  {
+    "id": "logic-005",
+    "name": "手术并发症发生率逻辑",
+    "category": "医疗质量",
+    "description": "手术并发症发生率不应超过30%",
+    "type": "logic",
+    "fileFormat": "csv",
+    "operator": "<=",
+    "leftOperand": "手术并发症发生率",
+    "rightOperand": 30,
+    "errorMessage": "手术并发症发生率超过30%，请核实",
+    "thresholds": {
+      "warning": 10,
+      "critical": 30
+    },
+    "enabled": true,
+    "version": "1.0"
+  },
+  {
+    "id": "logic-006",
+    "name": "住院天数合理性",
+    "category": "医疗质量",
+    "description": "平均住院日不应超过30天",
+    "type": "logic",
+    "fileFormat": "csv",
+    "operator": "<=",
+    "leftOperand": "平均住院日",
+    "rightOperand": 30,
+    "errorMessage": "平均住院日超过30天，请核实是否有长期住院患者",
+    "thresholds": {
+      "warning": 20,
+      "critical": 30
+    },
+    "enabled": true,
+    "version": "1.0"
+  },
+  {
+    "id": "logic-007",
+    "name": "科室收入与工作量一致性",
+    "category": "运营指标",
+    "description": "门诊量上升时挂号收入应相应上升",
+    "type": "logic",
+    "fileFormat": "csv",
+    "operator": ">=",
+    "leftOperand": "挂号收入",
+    "rightOperand": 0,
+    "errorMessage": "挂号收入为负值，数据异常",
+    "enabled": true,
+    "version": "1.0"
+  },
+  {
+    "id": "logic-008",
+    "name": "耗材占比合理性",
+    "category": "物资管理",
+    "description": "耗材占比不应超过40%",
+    "type": "logic",
+    "fileFormat": "csv",
+    "operator": "<=",
+    "leftOperand": "耗材占比",
+    "rightOperand": 40,
+    "errorMessage": "耗材占比超过40%，请核实耗材使用情况",
+    "thresholds": {
+      "warning": 30,
+      "critical": 40
+    },
+    "enabled": true,
+    "version": "1.0"
+  },
+  {
+    "id": "logic-009",
+    "name": "医保拒付金额合理性",
+    "category": "医保管理",
+    "description": "医保拒付金额不应超过申报金额的20%",
+    "type": "logic",
+    "fileFormat": "csv",
+    "operator": "<=",
+    "leftOperand": "医保拒付率",
+    "rightOperand": 20,
+    "errorMessage": "医保拒付率超过20%，需重点关注",
+    "thresholds": {
+      "warning": 10,
+      "critical": 20
+    },
+    "enabled": true,
+    "version": "1.0"
+  }
+]

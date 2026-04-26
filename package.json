@@ -1,0 +1,38 @@
+{
+  "name": "regulatory-data-quality-sentinel",
+  "version": "1.0.0",
+  "description": "监管数据上报完整性自检与逻辑矛盾预警系统",
+  "main": "dist/index.js",
+  "bin": {
+    "sentinel": "dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "jest",
+    "lint": "eslint src --ext .ts"
+  },
+  "keywords": [
+    "hospital",
+    "regulatory",
+    "data-quality",
+    "compliance"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "csv-parse": "^5.5.3",
+    "fs-extra": "^11.2.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20.11.0",
+    "jest": "^30.3.0",
+    "ts-jest": "^29.4.9",
+    "typescript": "^5.3.3"
+  }
+}

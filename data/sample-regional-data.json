@@ -1,0 +1,172 @@
+{
+  "reportMeta": {
+    "region": "华东地区",
+    "province": "浙江省",
+    "city": "杭州市",
+    "hospitalCode": "HZH-330105-001",
+    "hospitalName": "杭州市某三甲医院",
+    "reportPeriod": "2024",
+    "submittedAt": "2025-01-15T08:30:00Z",
+    "dataSource": "医院质量监控系统"
+  },
+  "annualSummary": {
+    "totalOutpatients": 1850000,
+    "totalInpatients": 42000,
+    "totalDischarges": 41500,
+    "totalDeaths": 320,
+    "totalSurgeries": 28000,
+    "hospitalBeds": 1200,
+    "bedUtilizationRate": 98.5,
+    "averageLengthOfStay": 8.5,
+    "infectionRate": 8.2,
+    "surgeryComplicationRate": 4.5,
+    "drgGroupingRate": 98.2,
+    "medicalDisputeCount": 12
+  },
+  "quarterlyData": [
+    {
+      "quarter": "Q1",
+      "outpatients": 450000,
+      "inpatients": 10200,
+      "discharges": 10100,
+      "deaths": 78,
+      "surgeries": 6800,
+      "bedUtilizationRate": 95.2,
+      "averageLengthOfStay": 8.3,
+      "infectionRate": 7.8,
+      "surgeryComplicationRate": 4.2
+    },
+    {
+      "quarter": "Q2",
+      "outpatients": 468000,
+      "inpatients": 10800,
+      "discharges": 10700,
+      "deaths": 85,
+      "surgeries": 7200,
+      "bedUtilizationRate": 99.8,
+      "averageLengthOfStay": 8.6,
+      "infectionRate": 8.5,
+      "surgeryComplicationRate": 4.8
+    },
+    {
+      "quarter": "Q3",
+      "outpatients": 462000,
+      "inpatients": 10500,
+      "discharges": 10400,
+      "deaths": 82,
+      "surgeries": 7000,
+      "bedUtilizationRate": 98.5,
+      "averageLengthOfStay": 8.4,
+      "infectionRate": 8.1,
+      "surgeryComplicationRate": 4.4
+    },
+    {
+      "quarter": "Q4",
+      "outpatients": 470000,
+      "inpatients": 10500,
+      "discharges": 10300,
+      "deaths": 75,
+      "surgeries": 7000,
+      "bedUtilizationRate": 100.5,
+      "averageLengthOfStay": 8.7,
+      "infectionRate": 8.4,
+      "surgeryComplicationRate": 4.6
+    }
+  ],
+  "departmentIndicators": [
+    {
+      "deptCode": "D001",
+      "deptName": "内科",
+      "outpatients": 520000,
+      "inpatients": 15000,
+      "discharges": 14850,
+      "deaths": 120,
+      "surgeries": 3500,
+      "bedCount": 400,
+      "bedUtilizationRate": 102.3,
+      "averageLengthOfStay": 9.2,
+      "infectionRate": 12.5,
+      "surgeryComplicationRate": 3.8
+    },
+    {
+      "deptCode": "D002",
+      "deptName": "外科",
+      "outpatients": 380000,
+      "inpatients": 12500,
+      "discharges": 12400,
+      "deaths": 95,
+      "surgeries": 12000,
+      "bedCount": 350,
+      "bedUtilizationRate": 98.8,
+      "averageLengthOfStay": 10.5,
+      "infectionRate": 6.8,
+      "surgeryComplicationRate": 5.2
+    },
+    {
+      "deptCode": "D003",
+      "deptName": "儿科",
+      "outpatients": 320000,
+      "inpatients": 8000,
+      "discharges": 7950,
+      "deaths": 15,
+      "surgeries": 2000,
+      "bedCount": 200,
+      "bedUtilizationRate": 88.5,
+      "averageLengthOfStay": 5.5,
+      "infectionRate": 9.2,
+      "surgeryComplicationRate": 1.5
+    },
+    {
+      "deptCode": "D004",
+      "deptName": "妇产科",
+      "outpatients": 280000,
+      "inpatients": 6500,
+      "discharges": 6300,
+      "deaths": 8,
+      "surgeries": 5500,
+      "bedCount": 180,
+      "bedUtilizationRate": 92.3,
+      "averageLengthOfStay": 4.8,
+      "infectionRate": 3.5,
+      "surgeryComplicationRate": 2.8
+    }
+  ],
+  "crossCheckRecords": [
+    {
+      "recordId": "CR-001",
+      "hospitalCode": "HZH-330105-001",
+      "reportType": " annual ",
+      "indicatorName": "hospitalizationDeathRate",
+      "value": 0.76,
+      "unit": "%",
+      "dataSource": "medicalRecordSystem",
+      "verifiedAt": "2025-01-10T10:00:00Z"
+    },
+    {
+      "recordId": "CR-002",
+      "hospitalCode": "HZH-330105-001",
+      "reportType": "annual",
+      "indicatorName": "surgeryComplicationRate",
+      "value": 4.5,
+      "unit": "%",
+      "dataSource": "surgeryAnesthesiaSystem",
+      "verifiedAt": "2025-01-10T11:00:00Z"
+    }
+  ],
+  "dataInconsistencies": [
+    {
+      "fieldName": "totalDischarges",
+      "annualValue": 41500,
+      "quarterSum": 41500,
+      "status": "consistent"
+    },
+    {
+      "fieldName": "totalSurgeries",
+      "annualValue": 28000,
+      "quarterSum": 28000,
+      "deptSum": 23000,
+      "status": "inconsistent",
+      "note": "科室汇总与年度手术量不一致"
+    }
+  ]
+}

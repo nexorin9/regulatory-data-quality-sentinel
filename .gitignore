@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+
+# Runtime data (outputs from detection runs)
+data/output/
+data/*.output.*
+data/*.result.*
+data/*.report.*
+fix-tracking.json
+logs/
+*.log
+
+# Cache directories
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Score and round metadata
+score.json
+
+# IDE
+.vscode/
+.idea/
+*.iml
